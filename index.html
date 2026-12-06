@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRDAVS | Bolalar bog'chasi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffdf7;
+    color: #333;
+}
+
+header {
+    background: #16a779;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffe66d;
+}
+
+.hero {
+    min-height: 550px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+    background: linear-gradient(120deg,#c7f5dd,#fff0bd);
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #087b55;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 390px;
+    max-width: 100%;
+    border-radius: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff9f43;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #f47c16;
+}
+
+section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #11966b;
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+.description {
+    max-width: 900px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card span {
+    font-size: 48px;
+}
+
+.card h3 {
+    color: #11966b;
+    margin: 15px 0;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+.green {
+    background: #e5fff1;
+}
+
+.yellow {
+    background: #fff4d6;
+}
+
+.blue {
+    background: #e7f5ff;
+}
+
+.schedule {
+    max-width: 800px;
+    margin: auto;
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+}
+
+.schedule th, .schedule td {
+    padding: 16px;
+    border: 1px solid #ddd;
+}
+
+.schedule th {
+    background: #16a779;
+    color: white;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.teacher {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.teacher span {
+    font-size: 55px;
+}
+
+.teacher h3 {
+    color: #11966b;
+    margin: 12px;
+}
+
+.review {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #00000012;
+    line-height: 1.7;
+}
+
+.contact {
+    background: #fff2d0;
+}
+
+form {
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin: auto;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    background: #16a779;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #087b55;
+}
+
+footer {
+    background: #087b55;
+    color: white;
+    padding: 35px;
+    text-align: center;
+    line-height: 2;
+}
+
+@media(max-width:700px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌈 FIRDAVS</div>
+
+    <nav>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#lessons">Ta'lim</a>
+        <a href="#groups">Guruhlar</a>
+        <a href="#gallery">Galereya</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+</header>
+
+<!-- BOSH SAHIFA -->
+
+<div class="hero" id="home">
+    <div class="hero-text">
+        <h1>FIRDAVS bolalar bog'chasiga xush kelibsiz!</h1>
+
+        <p>
+            Har bir bolaning baxtli bolaligi,
+            yorqin kelajagi va bilimli bo'lib
+            ulg'ayishi biz uchun muhim!
+        </p>
+
+        <a href="#contact" class="btn">Ro'yxatdan o'tish</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=700"
+    alt="Bolalar bog'chasi">
+</div>
+
+<!-- BIZ HAQIMIZDA -->
+
+<section id="about">
+    <h2>🏡 Biz haqimizda</h2>
+
+    <p class="description">
+        FIRDAVS bolalar bog'chasi — bolajonlar uchun
+        mehr, bilim, tarbiya va quvonch maskani.
+        Biz bolalarning aqliy, jismoniy va ijodiy
+        rivojlanishiga alohida e'tibor beramiz.
+
+        Bog'chamizda bolalar yangi bilimlarni
+        o'rganadilar, do'stlar orttiradilar,
+        turli mashg'ulotlarda qatnashadilar
+        va o'z iste'dodlarini namoyon etadilar.
+
+        Bizning asosiy maqsadimiz — bolalarni
+        mustaqil fikrlaydigan, odobli, bilimli
+        va faol insonlar qilib tarbiyalash.
+    </p>
+</section>
+
+<!-- MAQSADLAR -->
+
+<section class="green">
+    <h2>🎯 Bizning maqsadlarimiz</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>📚</span>
+            <h3>Bilim berish</h3>
+            <p>Bolalarga yoshiga mos bilim va ko'nikmalarni o'rgatish.</p>
+        </div>
+
+        <div class="card">
+            <span>❤️</span>
+            <h3>Tarbiya</h3>
+            <p>Odob, hurmat, do'stlik va mehr-oqibatni shakllantirish.</p>
+        </div>
+
+        <div class="card">
+            <span>🌱</span>
+            <h3>Rivojlanish</h3>
+            <p>Har bir bolaning qobiliyatini rivojlantirish.</p>
+        </div>
+
+        <div class="card">
+            <span>😊</span>
+            <h3>Baxtli bolalik</h3>
+            <p>Bolalar uchun quvnoq va do'stona muhit yaratish.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TA'LIM -->
+
+<section id="lessons">
+    <h2>🎨 Ta'lim yo'nalishlarimiz</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>🔤</span>
+            <h3>Alifbo</h3>
+            <p>Harflar, tovushlar va so'zlarni o'rganish.</p>
+        </div>
+
+        <div class="card">
+            <span>🔢</span>
+            <h3>Matematika</h3>
+            <p>Sonlar, shakllar va oddiy matematik amallar.</p>
+        </div>
+
+        <div class="card">
+            <span>🇬🇧</span>
+            <h3>Ingliz tili</h3>
+            <p>Oddiy inglizcha so'zlar va iboralarni o'rganish.</p>
+        </div>
+
+        <div class="card">
+            <span>🎨</span>
+            <h3>Rassomchilik</h3>
+            <p>Ranglar va rasmlar orqali ijod qilish.</p>
+        </div>
+
+        <div class="card">
+            <span>🎵</span>
+            <h3>Musiqa</h3>
+            <p>Qo'shiq kuylash va musiqaga mos harakatlar.</p>
+        </div>
+
+        <div class="card">
+            <span>⚽</span>
+            <h3>Jismoniy tarbiya</h3>
+            <p>Harakatli o'yinlar va jismoniy mashqlar.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GURUHLAR -->
+
+<section class="yellow" id="groups">
+    <h2>👶 Yosh guruhlarimiz</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>🧸</span>
+            <h3>Kichik guruh</h3>
+            <p>3–4 yoshli bolalar uchun o'yin va rivojlantiruvchi mashg'ulotlar.</p>
+        </div>
+
+        <div class="card">
+            <span>🧩</span>
+            <h3>O'rta guruh</h3>
+            <p>4–5 yoshli bolalar uchun bilim va ijodiy mashg'ulotlar.</p>
+        </div>
+
+        <div class="card">
+            <span>🎓</span>
+            <h3>Katta guruh</h3>
+            <p>5–6 yoshli bolalarni maktabga tayyorlash.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- KUN TARTIBI -->
+
+<section>
+    <h2>⏰ Kun tartibimiz</h2>
+
+    <table class="schedule">
+        <tr>
+            <th>Vaqt</th>
+            <th>Mashg'ulot</th>
+        </tr>
+
+        <tr>
+            <td>08:00 – 09:00</td>
+            <td>Bolalarni kutib olish</td>
+        </tr>
+
+        <tr>
+            <td>09:00 – 09:30</td>
+            <td>Nonushta</td>
+        </tr>
+
+        <tr>
+            <td>09:30 – 11:00</td>
+            <td>Ta'lim mashg'ulotlari</td>
+        </tr>
+
+        <tr>
+            <td>11:00 – 12:00</td>
+            <td>Ochiq havoda o'yinlar</td>
+        </tr>
+
+        <tr>
+            <td>12:00 – 13:00</td>
+            <td>Tushlik</td>
+        </tr>
+
+        <tr>
+            <td>13:00 – 15:00</td>
+            <td>Dam olish va uyqu</td>
+        </tr>
+
+        <tr>
+            <td>15:00 – 17:00</td>
+            <td>O'yinlar va bolalarni kuzatish</td>
+        </tr>
+    </table>
+</section>
+
+<!-- TARBIYACHILAR -->
+
+<section class="blue">
+    <h2>👩‍🏫 Bizning tarbiyachilarimiz</h2>
+
+    <div class="cards">
+
+        <div class="teacher">
+            <span>👩🏻‍🏫</span>
+            <h3>Mehribon tarbiyachi</h3>
+            <p>Bolalarga bilim va tarbiya berish.</p>
+        </div>
+
+        <div class="teacher">
+            <span>👩🏼‍🏫</span>
+            <h3>Ijodkor ustoz</h3>
+            <p>Rasm, musiqa va ijodiy mashg'ulotlar.</p>
+        </div>
+
+        <div class="teacher">
+            <span>👨🏻‍🏫</span>
+            <h3>Sport murabbiyi</h3>
+            <p>Jismoniy mashqlar va harakatli o'yinlar.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- OVQATLANISH -->
+
+<section>
+    <h2>🍎 Sog'lom ovqatlanish</h2>
+
+    <p class="description">
+        Bolalarning sog'lom o'sishi uchun to'g'ri
+        ovqatlanish muhim ahamiyatga ega.
+        Menyuda yoshga mos, xilma-xil va foydali
+        taomlar bo'lishi ko'zda tutiladi.
+    </p>
+
+    <div class="cards" style="margin-top:30px;">
+
+        <div class="card">
+            <span>🥛</span>
+            <h3>Nonushta</h3>
+            <p>Sut mahsulotlari va foydali nonushta.</p>
+        </div>
+
+        <div class="card">
+            <span>🍲</span>
+            <h3>Tushlik</h3>
+            <p>To'yimli va muvozanatli taomlar.</p>
+        </div>
+
+        <div class="card">
+            <span>🍎</span>
+            <h3>Mevalar</h3>
+            <p>Meva va boshqa foydali yeguliklar.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALEREYA -->
+
+<section id="gallery">
+    <h2>📸 Bizning galereyamiz</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500" alt="Bolalar">
+        <img src="./images (1).jpgss" alt="Bolalar o'yini">
+        <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=500" alt="Bolalar mashg'uloti">
+        <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500" alt="Bolalar ijodi">
+    </div>
+</section>
+
+<!-- OTA-ONALAR FIKRI -->
+
+<section class="yellow">
+    <h2>💬 Ota-onalar fikrlari</h2>
+
+    <div class="cards">
+
+        <div class="review">
+            <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+            <p>Farzandimiz bog'chaga xursand bo'lib boradi. Bizga bu juda yoqadi!</p>
+            <b>— Ota-ona</b>
+        </div>
+
+        <div class="review">
+            <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+            <p>Bolalar uchun qiziqarli mashg'ulotlar tashkil etilishi quvonarli.</p>
+            <b>— Ota-ona</b>
+        </div>
+
+        <div class="review">
+            <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+            <p>Mehribonlik va yaxshi tarbiya har doim muhim!</p>
+            <b>— Ota-ona</b>
+        </div>
+
+    </div>
+</section>
+
+<!-- ALOQA VA RO'YXAT -->
+
+<section class="contact" id="contact">
+    <h2>📝 FIRDAVS bog'chasiga ro'yxatdan o'tish</h2>
+
+    <p style="margin-bottom:25px;">
+        Quyidagi ma'lumotlarni to'ldiring.
+    </p>
+
+    <form action="rahmat.html" method="GET">
+
+        <input type="text"
+        name="ota_ona"
+        placeholder="Ota-onaning ism familiyasi"
+        required>
+
+        <input type="text"
+        name="bola"
+        placeholder="Bolaning ism familiyasi"
+        required>
+
+        <input type="number"
+        name="yosh"
+        placeholder="Bolaning yoshi"
+        min="1" max="7" required>
+
+        <input type="tel"
+        name="telefon"
+        placeholder="Telefon raqamingiz"
+        required>
+
+        <select name="guruh" required>
+            <option value="">Guruhni tanlang</option>
+            <option>Kichik guruh</option>
+            <option>O'rta guruh</option>
+            <option>Katta guruh</option>
+        </select>
+
+        <textarea
+        name="izoh"
+        placeholder="Qo'shimcha ma'lumot"
+        rows="4"></textarea>
+
+        <button type="submit">Ma'lumotlarni yuborish</button>
+
+    </form>
+</section>
+
+<footer>
+    <h2 style="color:white;">🌈 FIRDAVS</h2>
+    <p>Bolalar baxti — bizning quvonchimiz!</p>
+    <p>Bolalikdan kelajak sari!</p>
+    <p>© 2026 FIRDAVS bog'chasi</p>
+</footer>
+
+</body>
+</html>
